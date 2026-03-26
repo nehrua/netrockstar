@@ -1,9 +1,8 @@
 
-param([Parameter(Mandatory=$true)][string] $rgName)
-
-Connect-AzAccount -Environment AzureCloud -UseDeviceAuthentication
+Connect-AzAccount -UseDeviceAuthentication
 
 # only need to run once
 Register-AzProviderFeature -FeatureName "EncryptionAtHost" -ProviderNamespace "Microsoft.Compute"
- 
-New-AzResourceGroupDeployment -ResourceGroupName $rgName -TemplateFile .\network-rockstar\avm-netrockstar.bicep -verbose
+
+$resourceGroupName = "rg-avm-netrockstar"
+New-AzResourceGroupDeployment -ResourceGroupName $resourceGroupName -TemplateFile .\network-rockstar\avm-netrockstar.bicep -verbose
